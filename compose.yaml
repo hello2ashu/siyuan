@@ -1,0 +1,20 @@
+services:
+  siyuan:
+    image: b3log/siyuan
+    container_name: SiYuan
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 6806 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    command: ['serve', '--workspace=/siyuan/workspace/', '--accessAuthCode=marius']
+    security_opt:
+      - no-new-privileges:true
+    environment:
+       TZ: Europe/Bucharest
+    ports:
+      - 6806:6806
+    volumes:
+      - /volume1/docker/siyuan:/siyuan/workspace:rw
+    restart: on-failure:5
