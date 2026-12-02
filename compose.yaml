@@ -8,11 +8,14 @@ services:
       timeout: 5s
       retries: 3
       start_period: 90s
-    command: ['serve', '--workspace=/siyuan/workspace/', '--accessAuthCode=marius']
+    command:
+      - serve
+      - --workspace=/siyuan/workspace/
+      - --accessAuthCode=${adminpaperlesspass}
     security_opt:
       - no-new-privileges:true
     environment:
-       TZ: America/Los_Angeles
+      TZ: America/Los_Angeles
     ports:
       - 6806:6806
     volumes:
